@@ -13,7 +13,7 @@ import { TasksPage } from './pages/TasksPage';
 export default function App() {
   return (
     <CRMProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Layout>
           <Routes>
             <Route path="/" element={<Navigate to="/dashboard" replace />} />
