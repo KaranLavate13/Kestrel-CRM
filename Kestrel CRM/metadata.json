@@ -1,0 +1,6 @@
+{
+  "name": "Kestrel CRM",
+  "description": "Zero-cost, local-first B2B revenue CRM with weighted pipeline forecasting, field-level audit rollback, soft-delete recovery, itemized quotes, and clean CSV/JSON portability.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
