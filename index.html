@@ -1,1 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DryDock Ops — Maritime Dry-Docking ERP</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-mark">DD</div>
+      <div>
+        <div class="brand-title">DryDock Ops</div>
+        <div class="brand-sub" id="workspaceSubtitle">Zero-Cost GitHub Edition</div>
+      </div>
+    </div>
 
+    <div class="context-controls">
+      <label class="ctrl-item">
+        <span>Customer</span>
+        <select id="customerSelect"></select>
+      </label>
+      <label class="ctrl-item">
+        <span>Vessel / Event</span>
+        <select id="eventSelect"></select>
+      </label>
+      <label class="ctrl-item">
+        <span>Role</span>
+        <select id="roleSelect">
+          <option value="Superintendent">Superintendent</option>
+          <option value="Customer Project Engineer">Customer Project Engineer</option>
+          <option value="Master & Ship Staff">Master & Ship Staff</option>
+          <option value="Procurement & Finance">Procurement & Finance</option>
+          <option value="Shipyard & Contractor">Shipyard & Contractor</option>
+          <option value="Surveyor & Witness">Surveyor & Witness</option>
+          <option value="Administrator & Auditor">Administrator & Auditor</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" class="btn btn-ghost" id="seedDemoBtn">Load Demo Data</button>
+      <button type="button" class="btn btn-ghost" id="exportJsonBtn">Export JSON</button>
+      <label class="btn btn-ghost file-btn">
+        Import JSON
+        <input type="file" id="importJsonInput" accept=".json,application/json" hidden />
+      </label>
+      <button type="button" class="btn btn-primary" id="themeToggleBtn">Light Mode</button>
+    </div>
+  </header>
+
+  <nav class="phase-bar" id="phaseBar" aria-label="Project Phases"></nav>
+
+  <div class="subnav">
+    <div class="view-tabs" id="viewTabs">
+      <button type="button" class="tab-btn active" data-view="board">Execution Board</button>
+      <button type="button" class="tab-btn" data-view="scope">Scope & Specs (FR01–06)</button>
+      <button type="button" class="tab-btn" data-view="commercial">Tenders & Cost (FR07–12, 28)</button>
+      <button type="button" class="tab-btn" data-view="tanker">Tanker, Survey & Closeout (FR19–30)</button>
+      <button type="button" class="tab-btn" data-view="audit">Audit & Acceptance (T01–T08)</button>
+    </div>
+    <button type="button" class="btn btn-accent" id="newJobBtn">+ New Job / Nomination</button>
+  </div>
+
+  <section class="kpi-strip" id="kpiStrip"></section>
+
+  <main class="main-grid">
+    <section class="primary-panel" id="primaryPanel"></section>
+    <aside class="inspector-panel" id="inspectorPanel"></aside>
+  </main>
+
+  <dialog id="jobModal" class="modal">
+    <form method="dialog" id="jobForm" class="modal-card">
+      <div class="modal-head">
+        <h3>Create Repair Job / Nomination</h3>
+        <button type="button" class="icon-btn" id="closeModalBtn">✕</button>
+      </div>
+      <div class="form-grid">
+        <label>Job No. (e.g. J-042)
+          <input type="text" name="jobCode" required placeholder="J-050" />
+        </label>
+        <label>Phase
+          <select name="phase">
+            <option>Scope & Spec</option>
+            <option>Yard & Contracting</option>
+            <option>Pre-Dock Spares</option>
+            <option selected>Repair Sprint</option>
+            <option>Undocking & Closeout</option>
+          </select>
+        </label>
+        <label>Category / Discipline
+          <select name="category">
+            <option>Hull & Coatings</option>
+            <option>Machinery</option>
+            <option>Valve & Piping</option>
+            <option>Steel</option>
+            <option>Survey & Tank</option>
+            <option>Electrical & Automation</option>
+          </select>
+        </label>
+        <label>Location / Tag
+          <input type="text" name="locationTag" required placeholder="Pump Room / BV-14" />
+        </label>
+        <label>Supply Split
+          <select name="supplySplit">
+            <option value="Yard">Yard Supply</option>
+            <option value="Owner">Owner Supply</option>
+            <option value="Split">Split (Yard + Owner)</option>
+          </select>
+        </label>
+        <label>Base Award / Est. Cost
+          <input type="number" name="awardCost" min="0" step="0.01" value="0" />
+        </label>
+        <label class="full-col">Title & Work Scope
+          <input type="text" name="title" required placeholder="Ballast valve overhaul & pressure test" />
+        </label>
+        <label class="full-col">Acceptance Criteria / Witness
+          <input type="text" name="acceptanceCriteria" placeholder="Hydrostatic test witnessed by Class / Chief Eng" />
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" id="cancelModalBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Job</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
